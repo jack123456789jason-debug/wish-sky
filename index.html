@@ -810,7 +810,12 @@ document.addEventListener('visibilitychange',()=>{
 });
 motion.addEventListener('change',requestFrame);
 let resizeTimer;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,105)});
+window.addEventListener('resize',()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+  if(sky.clientWidth!==W||sky.clientHeight!==H)resize();
+ },105);
+});
 sky.addEventListener('click',e=>{launch(e.detail?e.clientX:W/2,e.detail?e.clientY:H*.32)});
 sky.addEventListener('keydown',e=>{
  if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();launch(W/2,H*.32)}
